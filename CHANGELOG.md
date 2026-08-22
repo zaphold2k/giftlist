@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/zaphold2k/giftlist/compare/repo-v0.1.0...repo-v0.2.0) (2026-08-22)
+
+
+### Agregado
+
+* sort public list by availability, priority, and remaining units ([#14](https://github.com/zaphold2k/giftlist/issues/14)) ([5d9d26e](https://github.com/zaphold2k/giftlist/commit/5d9d26e97ef2ce32080978dbf54e33f5151764dd))
+
 ## [0.1.0]
 
 ### Agregado
