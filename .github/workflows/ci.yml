@@ -89,6 +89,10 @@ jobs:
   docker:
     needs: [verify, test]
     runs-on: ubuntu-latest
+    # A healthy run takes ~16-26 min (most of it the emulated arm64 build).
+    # The multi-arch build/push step has been seen hanging indefinitely,
+    # which otherwise holds the run until GitHub's 6-hour default.
+    timeout-minutes: 45
     permissions:
       contents: read
       packages: write
