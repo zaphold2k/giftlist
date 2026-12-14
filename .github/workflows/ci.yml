@@ -102,7 +102,7 @@ jobs:
       # linux/arm64 (Raspberry Pi 4B) is cross-compiled via QEMU emulation —
       # the runner itself is amd64. Registers the binfmt_misc handlers that
       # both buildx and a plain `docker run --platform` need.
-      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-qemu-action@v4
         with:
           platforms: arm64
 
