@@ -4,6 +4,13 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # Only @prisma/adapter-better-sqlite3 uses better-sqlite3, and it pins
+      # its own copy to ^12. A major bump of the direct dependency installs
+      # a second, unused native build (see the closed #19). Lift this once
+      # the adapter accepts the new major.
+      - dependency-name: "better-sqlite3"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
