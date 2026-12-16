@@ -90,6 +90,8 @@ Un `GiftItem` puede marcarse `hidden` (Boolean, default `false`) para sacarlo de
 
 `docker-compose.yml` envuelve el `Dockerfile` existente (single-container, SQLite en un volumen `/data`, `.env.example` como plantilla). Detalle completo en `README.md`. El `Dockerfile` necesita `python3 make g++` en los stages `deps`/`proddeps` — `node:22-alpine` no los trae y `better-sqlite3` los necesita para compilar su binding nativo en `npm ci`.
 
+Las imágenes que vienen de Docker Hub (la base `node:22-alpine` del `Dockerfile`, vía `ARG NODE_IMAGE`, y las de `setup-qemu-action`/`setup-buildx-action` en `ci.yml`) se bajan de `mirror.gcr.io`, el mirror público de Google: las descargas anónimas desde Docker Hub chocan con su rate limit (429) en las IPs compartidas de los runners y tiraban el job `docker` al azar. Si se agrega una imagen nueva de Docker Hub al CI, pasarla por el mismo mirror.
+
 ### Verificación anti-bot en reservas (Cloudflare Turnstile)
 
 El form de reserva pública (`components/reservation-form.tsx`) puede pedir un challenge de [Turnstile](https://developers.cloudflare.com/turnstile/) antes de dejar reservar — pensado para el caso "alguien con el link del slug scriptea reservas en loop", no bots genéricos rastreando la web (el slug ya los bloquea).
