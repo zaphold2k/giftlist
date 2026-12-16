@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+  # Release Please creates its tags (repo-vX.Y.Z) with GITHUB_TOKEN, and
+  # GitHub never starts workflows from events made with that token, so the
+  # tag push above never fires for them. release.yml dispatches this
+  # workflow on the new tag instead — see the semver tags below.
+  workflow_dispatch:
 
 env:
   DATABASE_URL: "file:./dev.db"
@@ -122,8 +127,12 @@ jobs:
             type=ref,event=branch
             type=ref,event=pr
             type=sha,format=short
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
+            # `match` pulls the version out of both tag formats in use:
+            # vX.Y.Z (tags pushed by hand) and repo-vX.Y.Z (Release
+            # Please, which prefixes the package name). Only a tag ref
+            # produces these, and `latest` moves with them.
+            type=semver,pattern={{version}},match=v(\d+\.\d+\.\d+.*)$
+            type=semver,pattern={{major}}.{{minor}},match=v(\d+\.\d+\.\d+.*)$
 
       # Single-platform (amd64) build, loaded into the local Docker engine
       # for the smoke test below. Never pushed on its own. Multi-platform
