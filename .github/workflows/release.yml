@@ -11,8 +11,25 @@ permissions:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
     steps:
       - uses: googleapis/release-please-action@v5
+        id: release
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+      # The tag Release Please just created was made with GITHUB_TOKEN, so
+      # its push doesn't start CI on its own (GitHub never triggers
+      # workflows from that token's events, except workflow_dispatch).
+      # Dispatch CI on the tag so the docker job publishes the versioned
+      # image (X.Y.Z, X.Y, latest).
+      - name: Publish image for the release
+        if: ${{ steps.release.outputs.release_created }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG"
