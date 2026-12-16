@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/zaphold2k/giftlist/compare/repo-v0.2.0...repo-v0.3.0) (2026-12-16)
+
+
+### ci
+
+* ignore better-sqlite3 major updates in Dependabot ([#23](https://github.com/zaphold2k/giftlist/issues/23)) ([0d0de20](https://github.com/zaphold2k/giftlist/commit/0d0de20b72a8e695fe0390a7e4fedb6696d0bf7c))
+
 ## [0.2.0](https://github.com/zaphold2k/giftlist/compare/repo-v0.1.0...repo-v0.2.0) (2026-08-22)
 
 
